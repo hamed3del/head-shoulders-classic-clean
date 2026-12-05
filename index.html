@@ -257,6 +257,147 @@ html.motion [data-reveal].in{opacity:1;transform:none}
 footer{padding:34px 0 44px;color:var(--muted);font-size:.92rem}
 footer .wrap{display:grid;gap:8px}
 .programmer-credit{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:1.05rem;font-weight:900;letter-spacing:.02em;color:var(--navy)}
+
+/* ===== Water shapes & richer transitions ===== */
+.hero{background-size:170% 170%;animation:heroFlow 16s ease-in-out infinite alternate}
+@keyframes heroFlow{from{background-position:0% 0%}to{background-position:90% 55%}}
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubble{position:absolute;bottom:-44px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.28) 45%,rgba(111,210,245,.12) 72%);
+  border:1px solid rgba(255,255,255,.45);animation-name:bubbleRise;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes bubbleRise{
+  0%{transform:translate3d(0,0,0) scale(.85);opacity:0}
+  10%{opacity:.9}
+  50%{transform:translate3d(var(--sway,18px),-56vh,0) scale(1)}
+  100%{transform:translate3d(calc(var(--sway,18px) * -1),-112vh,0) scale(1.06);opacity:0}}
+.drop{position:absolute;z-index:0;pointer-events:none;border-radius:0 50% 50% 50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(111,210,245,.16));
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset -6px -8px 16px rgba(0,90,180,.18),0 16px 30px rgba(0,30,80,.18);
+  animation:dropFloat 6s ease-in-out infinite alternate}
+.drop::after{content:"";position:absolute;width:26%;height:38%;left:20%;top:34%;border-radius:50%;
+  background:rgba(255,255,255,.75);transform:rotate(24deg)}
+.drop-1{width:56px;height:56px;top:15%;inset-inline-start:3.5%}
+.drop-2{width:38px;height:38px;bottom:34%;inset-inline-end:3%;animation-delay:-2s;animation-duration:5s}
+.drop-3{width:24px;height:24px;top:11%;inset-inline-end:36%;animation-delay:-4s;animation-duration:7s}
+@keyframes dropFloat{from{transform:rotate(45deg) translate(0,0)}to{transform:rotate(45deg) translate(-8px,-16px)}}
+@media(max-width:860px){.drop-3{display:none}.drop-1{width:40px;height:40px;top:8%}.drop-2{bottom:auto;top:26%}}
+.hero-waves{position:absolute;left:0;right:0;bottom:-1px;height:118px;overflow:hidden;pointer-events:none;direction:ltr;z-index:0}
+.wave-track{position:absolute;left:0;bottom:0;width:200%;height:100%;display:flex;animation:waveSlide 9s linear infinite;will-change:transform}
+.wave-track svg{width:50%;height:100%;flex:0 0 50%;display:block}
+.wave-back{height:132px;opacity:.32;animation-duration:17s;animation-direction:reverse}
+.wave-back path{fill:#35b6e8}
+.wave-mid{height:106px;opacity:.42;animation-duration:11s}
+.wave-mid path{fill:#0090d4}
+.wave-front{height:80px;animation-duration:7s}
+.wave-front path{fill:var(--bg)}
+@keyframes waveSlide{to{transform:translateX(-50%)}}
+.scroll-cue{padding-bottom:108px}
+@media(max-width:860px){.hero-waves{height:88px}.scroll-cue{padding-bottom:92px}}
+.product-stage{perspective:1100px}
+.product-stage::after{content:"";position:absolute;width:min(540px,98%);aspect-ratio:1;top:50%;left:50%;
+  translate:-50% -50%;border:2px dashed rgba(255,255,255,.38);pointer-events:none;
+  border-radius:46% 54% 52% 48%/52% 46% 54% 48%;animation:ringMorph 24s linear infinite}
+@keyframes ringMorph{
+  0%{transform:rotate(0deg);border-radius:46% 54% 52% 48%/52% 46% 54% 48%}
+  50%{border-radius:54% 46% 44% 56%/46% 56% 44% 54%}
+  100%{transform:rotate(360deg);border-radius:46% 54% 52% 48%/52% 46% 54% 48%}}
+@keyframes floaty{
+  from{transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  to{transform:translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+.chip-a{animation:chipPop .7s cubic-bezier(.34,1.56,.64,1) .8s both,chipFloat 4.6s ease-in-out 1.7s infinite alternate}
+.chip-b{animation:chipPop .7s cubic-bezier(.34,1.56,.64,1) 1s both,chipFloat 5.2s ease-in-out 1.9s infinite alternate-reverse}
+@keyframes chipFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.badges li{transition:transform .3s ease,box-shadow .3s ease}
+.badges li:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 22px rgba(0,25,70,.28)}
+.btn{position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.btn::after{content:"";position:absolute;width:230%;aspect-ratio:1;left:50%;top:125%;pointer-events:none;
+  border-radius:42% 58% 55% 45%/55% 48% 52% 45%;background:rgba(0,144,212,.20);
+  transform:translateX(-50%) rotate(0deg);transition:top .55s cubic-bezier(.22,1,.36,1),transform .55s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,25,70,.3)}
+.btn:hover::after{top:-75%;transform:translateX(-50%) rotate(28deg)}
+.btn:focus-visible,.picker-btns button:focus-visible,.nav-links a:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.nav-links a{position:relative;transition:background .3s ease,color .3s ease}
+.nav-links a::after{content:"";position:absolute;inset-inline:14px;bottom:5px;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,var(--aqua),var(--navy));transform:scaleX(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.sec-kicker{display:flex;align-items:center;gap:9px}
+.sec-kicker::before{content:"";width:13px;height:13px;flex:0 0 13px;background:linear-gradient(145deg,var(--aqua),var(--navy));
+  border-radius:0 50% 50% 50%;transform:rotate(45deg);animation:dropBob 3.2s ease-in-out infinite alternate}
+@keyframes dropBob{from{transform:rotate(45deg) translate(0,0)}to{transform:rotate(45deg) translate(-2px,-4px)}}
+.wave-line{height:30px;margin:30px 0 -20px;opacity:.8;direction:ltr;pointer-events:none}
+.wave-line svg{width:100%;height:100%;display:block}
+.wave-line path{fill:none;stroke:var(--aqua);stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:2 16;animation:waveDash 1.5s linear infinite}
+@keyframes waveDash{to{stroke-dashoffset:-36}}
+.strip>div,.benefit,.panel,.flow article,.ing,.step,.timeline article,.range article{
+  position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+.strip>div::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-46%;height:72%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(53,182,232,.30),rgba(0,61,165,.20));
+  border-radius:46% 54% 0 0/100% 100% 0 0;transform:translateY(102%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.strip>div:hover::before{transform:translateY(0)}
+.benefit::after,.ing::after,.step::after,.panel::after,.range article::after,.timeline article::after{
+  content:"";position:absolute;top:0;bottom:0;inset-inline-start:-85%;width:52%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(111,210,245,.30),transparent);
+  transform:skewX(-18deg);transition:inset-inline-start .85s ease}
+@media(hover:hover){
+  .strip>div:hover,.benefit:hover,.panel:hover,.flow article:hover,.ing:hover,.step:hover,
+  .timeline article:hover,.range article:hover,
+  html.motion [data-reveal].in:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .benefit:hover::after,.ing:hover::after,.step:hover::after,.panel:hover::after,
+  .range article:hover::after,.timeline article:hover::after{inset-inline-start:135%}
+}
+.benefit .ico,.step .num{animation:blobMorph 6s ease-in-out infinite alternate}
+@keyframes blobMorph{
+  from{border-radius:58% 42% 55% 45%/52% 58% 42% 48%}
+  to{border-radius:44% 56% 46% 54%/58% 44% 56% 42%}}
+.flow article::before{content:"";position:absolute;width:190px;height:190px;bottom:-110px;inset-inline-start:-60px;
+  border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:rgba(111,210,245,.22);
+  animation:ringMorph 18s linear infinite;pointer-events:none}
+.picker-btns button{transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.picker-btns button:hover{transform:translateY(-2px);border-color:var(--sky)}
+.picker-btns button[aria-pressed="true"]{box-shadow:0 12px 24px rgba(0,61,165,.28)}
+.common-specs li{transition:transform .3s ease}
+.common-specs li:hover{transform:translateY(-3px)}
+.collection-photo{overflow:hidden}
+.collection-photo img{transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.collection-photo:hover img{transform:scale(1.035)}
+.faq details{transition:border-color .3s ease,box-shadow .3s ease}
+.faq details:hover{border-color:var(--sky)}
+.faq summary::after{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+html.motion .strip>div,html.motion .sec-head,html.motion .benefit,html.motion .panel,
+html.motion .flow article,html.motion .ing,html.motion .note,html.motion .step,
+html.motion .timeline article,html.motion .picker,html.motion .collection-photo,
+html.motion .common-specs li,html.motion .range article,html.motion .cmp,
+html.motion .faq details,html.motion .final{
+  opacity:0;filter:blur(5px) saturate(.82);transform:translateY(48px) scale(.97);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .9s ease,box-shadow .4s ease;
+  transition-delay:var(--d,0s),var(--d,0s),var(--d,0s),0s}
+html.motion .reveal-zoom{transform:translateY(34px) scale(.92)}
+html.motion .reveal-side{transform:translateX(64px) rotate(1.1deg)}
+html.motion .reveal-side-alt{transform:translateX(-64px) rotate(-1.1deg)}
+@media(max-width:900px){
+  html.motion .reveal-side,html.motion .reveal-side-alt{transform:translateY(44px) scale(.97)}
+}
+html.motion [data-reveal].in{opacity:1;filter:none;transform:none}
+.final{position:relative;overflow:hidden;padding-bottom:104px}
+.final>*:not(.final-waves){position:relative;z-index:1}
+.final-waves{position:absolute;left:0;right:0;bottom:0;height:84px;overflow:hidden;direction:ltr;pointer-events:none;z-index:0}
+.final-waves .wave-track{height:100%}
+.final-waves .fw-back{opacity:.5;animation-duration:15s;animation-direction:reverse}
+.final-waves .fw-back path{fill:rgba(111,210,245,.30)}
+.final-waves .fw-front{height:62px;animation-duration:8s}
+.final-waves .fw-front path{fill:rgba(255,255,255,.20)}
+.programmer-credit{transition:letter-spacing .4s ease,color .4s ease}
+.programmer-credit:hover{letter-spacing:.06em;color:var(--sky)}
+@media print{
+  html.motion .strip>div,html.motion .sec-head,html.motion .benefit,html.motion .panel,
+  html.motion .flow article,html.motion .ing,html.motion .note,html.motion .step,
+  html.motion .timeline article,html.motion .picker,html.motion .collection-photo,
+  html.motion .common-specs li,html.motion .range article,html.motion .cmp,
+  html.motion .faq details,html.motion .final{opacity:1;filter:none;transform:none}
+  .bubbles,.drop,.hero-waves,.final-waves,.wave-line{display:none}
+}
 </style>
 </head>
 <body>
@@ -277,6 +418,10 @@ footer .wrap{display:grid;gap:8px}
 </header>
 
 <div class="hero">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <span class="drop drop-1" aria-hidden="true"></span>
+  <span class="drop drop-2" aria-hidden="true"></span>
+  <span class="drop drop-3" aria-hidden="true"></span>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="eyebrow">شامبو ضد القشرة · عناية يومية</span>
@@ -303,6 +448,11 @@ footer .wrap{display:grid;gap:8px}
       <div class="float-chip chip-a"><b>100%</b>خالٍ من القشرة*</div>
       <div class="float-chip chip-b">عناية يومية<br>للشعر العادي</div>
     </div>
+  </div>
+  <div class="hero-waves" aria-hidden="true">
+    <div class="wave-track wave-back"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg></div>
+    <div class="wave-track wave-mid"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg></div>
+    <div class="wave-track wave-front"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg></div>
   </div>
   <a class="scroll-cue" href="#overview"><span>انزل لتحت وشوف التفاصيل</span><span class="cue-arrow" aria-hidden="true"></span></a>
 </div>
@@ -393,6 +543,8 @@ footer .wrap{display:grid;gap:8px}
       <article><h3>حماية وتوازن</h3><p>مكونات مرطبة وملطّفة بتحافظ على توازن فروة الراس ورطوبتها، وبتساعد تمنع رجوع القشرة والحكة مع الانتظام.</p></article>
     </div>
   </section>
+
+  <div class="wave-line" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q75 2 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20"/></svg></div>
 
   <section id="ingredients">
     <div class="sec-head">
@@ -598,6 +750,8 @@ footer .wrap{display:grid;gap:8px}
     <p class="note">كل الأنواع الخمسة في الصورة بحجم 370 مل وبتركيبة HydraZinc Complex والمادة الفعالة Pyrithione Zinc ضد القشرة، مع حماية 24/7. المواصفات دي لنسخ المجموعة اللي في الصورة، وممكن تختلف حسب بلد الشراء.</p>
   </section>
 
+  <div class="wave-line" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q75 2 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20"/></svg></div>
+
   <section id="compare">
     <div class="sec-head">
       <div class="sec-kicker">مقارنة سريعة</div>
@@ -675,6 +829,7 @@ footer .wrap{display:grid;gap:8px}
   </section>
 
   <div class="final">
+    <div class="final-waves" aria-hidden="true"><div class="wave-track fw-back"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg></div><div class="wave-track fw-front"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C200,112 400,8 600,60 C800,112 1000,8 1200,60 L1200,120 L0,120 Z"/></svg></div></div>
     <h2>شعر نضيف وأنيق… كل يوم</h2>
     <p>Head &amp; Shoulders Classic Clean: حماية موثوقة من القشرة، نضافة عميقة، وانتعاش يدوم — في عبوة واحدة بسيطة تناسب روتينك اليومي.</p>
   </div>
@@ -787,12 +942,67 @@ showCase("flakes");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+        var el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        setTimeout(function () { el.style.setProperty("--d", "0s"); }, 1500);
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script>
+/* Water motion: rising bubbles, product tilt, wave parallax */
+(function () {
+  if (!document.documentElement.classList.contains("motion")) return;
+  var box = document.getElementById("bubbles");
+  if (box) {
+    for (var i = 0; i < 22; i++) {
+      var b = document.createElement("span");
+      b.className = "bubble";
+      var size = 6 + Math.random() * 28;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = (Math.random() * 98) + "%";
+      b.style.animationDuration = (8 + Math.random() * 9) + "s";
+      b.style.animationDelay = (-Math.random() * 14) + "s";
+      b.style.setProperty("--sway", ((10 + Math.random() * 26) * (Math.random() < 0.5 ? -1 : 1)) + "px");
+      box.appendChild(b);
+    }
+  }
+  var stage = document.querySelector(".product-stage");
+  var card = document.querySelector(".product-card");
+  if (stage && card && window.matchMedia("(hover: hover)").matches) {
+    stage.addEventListener("mousemove", function (e) {
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (x * 10) + "deg");
+      card.style.setProperty("--rx", (-y * 8) + "deg");
+    });
+    stage.addEventListener("mouseleave", function () {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  }
+  var waves = document.querySelector(".hero-waves");
+  function parallax() {
+    var y = window.scrollY || 0;
+    if (y < window.innerHeight) {
+      if (waves) waves.style.transform = "translateY(" + (y * 0.18) + "px)";
+      if (box) box.style.transform = "translateY(" + (y * 0.12) + "px)";
+    }
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () { parallax(); ticking = false; });
+    }
+  }, { passive: true });
+  parallax();
 })();
 </script>
 </body>
