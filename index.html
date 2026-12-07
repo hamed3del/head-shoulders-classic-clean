@@ -416,6 +416,26 @@ html.motion [data-reveal].in{opacity:1;filter:none;transform:none}
   .split-half{transform:none!important}
 }
 </style>
+<script>
+/* Always reopen at the top on refresh, even with a section hash in the URL */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(function(){
+  var isReload = false;
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+  } catch(e){}
+  if (isReload){
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
+    window.addEventListener('load', function(){ setTimeout(function(){ window.scrollTo(0, 0); root.style.scrollBehavior = prev; }, 0); });
+  }
+})();
+</script>
 </head>
 <body>
 
